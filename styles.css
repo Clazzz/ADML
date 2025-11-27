@@ -1,0 +1,848 @@
+/* ===================================
+   VARIABLES & BASE
+   =================================== */
+
+:root {
+  --primary-color: #ff8b67;
+  --secondary-color: #ffb5a0;
+  --accent-color: #ffc9ba;
+  --text-dark: #2c2c2c;
+  --text-medium: #5a5a5a;
+  --text-light: #8a8a8a;
+  --bg-light: #fff8f5ec;
+  --bg-white: #ffffff;
+  --border-color: #ffd4c8;
+  --shadow: 0 4px 12px rgba(255, 139, 103, 0.1);
+  --shadow-hover: 0 8px 20px rgba(255, 139, 103, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+  color: var(--text-dark);
+  background-color: var(--bg-white);
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+
+.roboto-condensed {
+  font-family: "Roboto Condensed", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+
+/* ===================================
+   TYPOGRAPHIE
+   =================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-dark);
+}
+
+h1 {
+  font-size: 2rem;
+  font-family: "Roboto Condensed";
+}
+
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  font-family: "Roboto Condensed";
+  
+}
+
+h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  font-family: "Roboto Condensed";
+  
+}
+
+h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  font-family: "Roboto Condensed";
+}
+
+p {
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+  font-family: "Roboto Condensed";
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-family: "Roboto Condensed";
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+/* ===================================
+   HEADER & NAVIGATION
+   =================================== */
+
+header {
+  background: var(--bg-white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5); /* ajuste si trop clair ou trop foncé */
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+nav {
+  padding: 1.2rem 0;
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h1 {
+  color: var(--primary-color);
+  font-size: 1.6rem;
+ font-weight: 700;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+}
+
+.nav-menu a {
+  color: var(--text-medium);
+  font-size: 1.15rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--primary-color);
+  background: var(--bg-light);
+}
+
+/* ===================================
+   BOUTONS
+   =================================== */
+
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ===================================
+   HERO SECTION (Page d'accueil)
+   =================================== */
+
+.hero {
+  position: relative;
+  padding: 6rem 0;
+  text-align: center;
+  background: url("/IMAGES/header.jpg") center/cover no-repeat;
+  color: var(--text-dark);
+}
+
+/* Overlay sombre pour lisibilité */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55); /* tu règles l’opacité ici */
+  backdrop-filter: blur(1px); /* optionnel : donne un effet doux */
+  z-index: 1;
+}
+
+/* Le texte doit rester devant */
+.hero * {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  color: var(--text-medium);
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  color: var(--text-medium);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+/* ===================================
+   PAGE HEADER (pages internes)
+   =================================== */
+.page-header {
+  background: url("/IMAGES/header.jpg") center/cover no-repeat;
+  color: var(--text-dark);
+  text-align: center;
+  padding: 6rem 0; /* même hauteur que hero */
+  position: relative;
+}
+
+/* Overlay pour lisibilité */
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+}
+
+/* Lignes à remplacer : 295-306 */
+
+.hero,
+.page-header {
+  position: relative;
+  overflow: hidden;
+  background: url("/IMAGES/header.jpg") center/cover no-repeat;
+  background-attachment: scroll;
+  transition: background-size 0.3s ease-out;
+
+  height: 500px; /* <- hauteur fixe identique à Home */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centre le texte verticalement */
+  text-align: center;
+}
+
+/* Overlay sombre pour lisibilité */
+.hero::before,
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+}
+
+/* texte devant */
+.hero *,
+.page-header * {
+  position: relative;
+  z-index: 2;
+}
+/* ===================================
+   SECTIONS
+   =================================== */
+
+.services,
+.content-section,
+.contact-section {
+  padding: 5rem 0;
+}
+
+.section-intro {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--text-medium);
+  margin-bottom: 3.5rem;
+}
+
+/* ===================================
+   GRILLES DE SERVICES
+   =================================== */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  background: var(--bg-white);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  border: 2px solid var(--border-color);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1.2rem;
+}
+
+.service-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.service-card p {
+  color: var(--text-medium);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ===================================
+   VALEURS & BLOCS DE CONTENU
+   =================================== */
+
+.text-block {
+  margin-bottom: 4rem;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  grid-template-rows: repeat(2, auto); /* 2 lignes */
+  gap: 2rem; /* espace entre les blocs */
+  justify-content: center; /* centre la grille horizontalement */
+  align-items: start; /* aligne le haut des blocs sur la ligne */
+  max-width: 900px; /* limite la largeur totale */
+  margin: 2rem auto; /* centre et espace vertical */
+  transition: transform 0.3s ease;
+}
+
+.value-item {
+  background: var(--bg-light);
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.value-item h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.8rem;
+}
+
+.value-item p {
+  color: var(--text-medium);
+  font-size: 1.05rem;
+}
+
+.value-item {
+  background: var(--bg-light);
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.value-item:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ===================================
+   LISTES
+   =================================== */
+
+.team-list,
+.engagement-list {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+
+.team-list li,
+.engagement-list li {
+  padding: 0.8rem 0 0.8rem 2.5rem;
+  position: relative;
+  font-size: 1.1rem;
+  color: var(--text-medium);
+}
+
+.team-list li:before,
+.engagement-list li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* ===================================
+   BOÎTES DE MISE EN ÉVIDENCE
+   =================================== */
+
+.highlight-box {
+  background: linear-gradient(
+    135deg,
+    var(--accent-color) 0%,
+    var(--secondary-color) 100%
+  );
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 2px solid var(--primary-color);
+}
+
+.highlight-box h3 {
+  color: var(--text-dark);
+}
+
+.highlight-box p {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+/* ===================================
+   SECTION CTA
+   =================================== */
+
+.cta-section {
+  background: var(--bg-light);
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  color: var(--text-medium);
+  margin-bottom: 2rem;
+}
+
+/* ===================================
+   PAGE CONTACT
+   =================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.contact-info h3,
+.contact-form-wrapper h3 {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.info-block {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  background: var(--bg-light);
+  border-radius: 12px;
+}
+
+.info-block h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.info-block p {
+  color: var(--text-medium);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.small-text {
+  font-size: 0.95rem !important;
+  color: var(--text-light) !important;
+}
+
+/* ===================================
+   FORMULAIRE
+   =================================== */
+
+.contact-form {
+  background: var(--bg-light);
+  padding: 2.5rem;
+  border-radius: 16px;
+}
+
+.form-group {
+  margin-bottom: 1.8rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.05rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-note {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin-top: 1rem;
+}
+
+/* ===================================
+   BOÎTE URGENCE
+   =================================== */
+
+.urgence-box {
+  background: #fff0ed;
+  border: 2px solid var(--primary-color);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.urgence-box h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.urgence-box p {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+/* ===================================
+   CARTE
+   =================================== */
+
+.map-section {
+  padding: 3rem 0 5rem;
+}
+
+.map-section h3 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+}
+
+.map-placeholder {
+  background: var(--bg-light);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 4rem;
+  text-align: center;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.map-placeholder p {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.footer-section p {
+  color: #e0e0e0;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #b0b0b0;
+  font-size: 0.95rem;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  nav .container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-menu {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .page-header h2 {
+    font-size: 2rem;
+  }
+}
+
+/* ===================================
+   CARTES SERVICE
+   =================================== */
+
+.service-card {
+  position: relative;
+  border-radius: 16px;
+  border: 2px solid var(--border-color);
+  padding: 2.5rem;
+  color: var(--text-dark);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* overlay léger pour lisibilité */
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55); /* comme pour le header */
+  z-index: 1;
+}
+
+/* texte devant */
+.service-card * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cartes spécifiques avec images différentes */
+.service1 {
+  background-image: url("/IMAGES/servicerepasaide.jpg");
+}
+.service2 {
+  background-image: url("/IMAGES/servicesoin.jpg");
+}
+.service3 {
+  background-image: url("/IMAGES/serviceaidetoilette.jpg");
+}
+.service4 {
+  background-image: url("/IMAGES/servicejeu.jpg");
+}
+.service5 {
+  background-image: url("/IMAGES/serviceadministratif.jpg");
+}
+.service6 {
+  background-image: url("/IMAGES/servicegardenuit.jpg");
+}
+
+.service-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.7rem; /* légèrement plus grand */
+  font-weight: 800; /* plus gras */
+  line-height: 1.4; /* lisibilité */
+}
+
+.service-card p {
+  color: var(--text-dark); /* plus contrasté pour lisibilité */
+  font-size: 1.15rem; /* un poil plus grand */
+  line-height: 1.7; /* augmente l’espacement entre lignes */
+  font-weight: 500; /* légèrement plus gras */
+}
+
+/* ===================================
+   HEADER PARALLAX + LÉGER ZOOM IMAGE
+   =================================== */
+.hero,
+.page-header {
+  position: relative;
+  overflow: hidden;
+  background: url("/IMAGES/header.jpg") center/cover no-repeat;
+  background-attachment: scroll; /* parallax désactivé pour mobile */
+  transition: background-size 0.3s ease-out;
+}
+
+/* overlay sombre pour lisibilité */
+.hero::before,
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+}
+
+/* texte devant */
+.hero *,
+.page-header * {
+  position: relative;
+  z-index: 2;
+}

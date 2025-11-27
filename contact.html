@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lemon&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="container">
+          <div class="logo">
+            <h1>ADML "Aide à domicile Montpellier Littoral"</h1>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="home.html">Accueil</a></li>
+            <li><a href="about.html">Qui sommes-nous</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h2>Contactez-nous</h2>
+          <p>Nous sommes là pour répondre à toutes vos questions</p>
+        </div>
+      </section>
+
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h3>Nos coordonnées</h3>
+
+              <div class="info-block">
+                <h4>📍 Adresse</h4>
+                <p>
+                  ADML<br />
+                  29 quai des Lamparos<br />
+                  34250 Palavas-les-Flots<br />
+                  Immeuble Eldorado Batiment A n°6
+                </p>
+              </div>
+
+              <div class="info-block">
+                <h4>📞 Téléphone</h4>
+                <p>
+                  <strong>
+                    Tél : 04.67.50.90.43 <br />
+                    Portable : 06.62.62.08.89
+                  </strong>
+                </p>
+                <p class="small-text">
+                  Du lundi au vendredi : 8h - 19h<br />
+                  Samedi : 9h - 17h
+                </p>
+              </div>
+
+              <div class="info-block">
+                <h4>📧 Email</h4>
+                <p>
+                  <a href="mailto:aideadomicile.gk@gmail.com"
+                    >aideadomicile.gk@gmail.com</a
+                  >
+                </p>
+                <p class="small-text">Nous vous répondons sous 24h</p>
+              </div>
+
+              <div class="info-block">
+                <h4>🕐 Interventions</h4>
+                <p><strong>7 jours sur 7</strong></p>
+                <p class="small-text">
+                  Y compris jours fériés<br />
+                  Garde de jour et de nuit disponible
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+              <h3>Envoyez-nous un message</h3>
+
+              <form name="contact" method="POST" data-netlify="true">
+                <input type="hidden" name="form-name" value="contact" />
+                <!-- Cette ligne permet la redirection après soumission -->
+                <input type="hidden" name="redirect" value="/merci.html" />
+
+                <div class="form-group">
+                  <label for="name">Votre nom *</label>
+                  <input type="text" id="name" name="name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Téléphone *</label>
+                  <input type="tel" id="phone" name="phone" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" />
+                </div>
+
+                <div class="form-group">
+                  <label for="subject">Objet de votre demande</label>
+                  <select id="subject" name="subject">
+                    <option value="">Sélectionnez un sujet</option>
+                    <option value="info">Demande d'information</option>
+                    <option value="devis">Demande de devis</option>
+                    <option value="rdv">Prise de rendez-vous</option>
+                    <option value="urgent">Besoin urgent</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Votre message *</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                  Envoyer le message
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="urgence-box">
+            <h3>⚠️ En cas d'urgence</h3>
+            <p>
+              Pour toute demande urgente nécessitant une intervention rapide,
+              contactez-nous directement par téléphone au
+              <strong>06.62.62.08.89</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>ADML</h3>
+            <p>
+              Aide à domicile depuis 2009<br />
+              Agrément <strong>SAP513210401</strong>
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <p>29 quai des Lamparos<br />34250 Palavas-les-Flots</p>
+            Immeuble Eldorado Batiment A n°6
+            <p>Tél : 04.67.50.90.43 <br />Portable : 06.62.62.08.89</p>
+            <p>Email : aideadomicile.gk@gmail.com</p>
+          </div>
+          <div class="footer-section">
+            <h3>Horaires</h3>
+            <p>
+              Lundi - Vendredi : 8h - 19h<br />Samedi : 9h - 17h<br />Interventions
+              7j/7
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; ADML 2025 - Tous droits réservés</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

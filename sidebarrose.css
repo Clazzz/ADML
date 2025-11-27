@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0e0e0f;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #101012, #0a0a0b);
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.workspace-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.workspace-icon {
+  background: #1e1e1f;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Menu Item ---------- */
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #aaa;
+  font-weight: 500;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.menu-item .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+.menu-item:hover {
+  color: #fff;
+}
+
+/* ---------- Balayage rose aller simple ---------- */
+.menu-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;      /* départ hors du menu-item */
+  width: 40px;       /* largeur du slide */
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,0,128,0) 0%,
+    rgba(255,0,128,0.5) 50%,
+    rgba(255,0,128,0) 100%
+  );
+  pointer-events: none;
+  will-change: transform;
+  transform: translateX(0);
+}
+
+/* Animation aller simple */
+.menu-item:hover::before {
+  animation: pinkSlideOnce 1s forwards ease-out;
+}
+
+@keyframes pinkSlideOnce {
+  0% {
+    left: -40px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* État actif */
+.menu-item.active {
+  background: linear-gradient(90deg, rgba(255,0,128,0.3), rgba(255,0,128,0));
+  color: #fff;
+  box-shadow: inset 3px 0 0 #ff007f;
+}

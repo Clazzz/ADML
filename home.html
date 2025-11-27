@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>-ADML-</title>
+    <link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lemon&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="container">
+          <div class="logo">
+            <h1>ADML "Aide à domicile Montpellier Littoral"</h1>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="home.html" class="active">Accueil</a></li>
+            <li><a href="about.html">Qui sommes-nous ?</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h2>Votre bien-être à domicile</h2>
+          <p class="hero-subtitle">
+            Association d'aide à la personne à Palavas-les-Flots
+          </p>
+          <p class="hero-description">
+            Depuis plus de 15 ans, nous accompagnons les personnes en perte
+            d'autonomie avec bienveillance et professionnalisme.
+          </p>
+          <a href="contact.html" class="btn-primary">Nous contacter</a>
+        </div>
+      </section>
+
+      <section class="services">
+        <div class="container">
+          
+          <p class="section-intro">
+           <strong> Des prestations adaptées à vos besoins quotidiens</strong>
+          </p>
+
+          <div class="services-grid">
+            <div class="service-card service1">
+              <h3>Aide à la vie quotidienne</h3>
+              <p>
+                Courses, préparation des repas, entretien du logement. Nous vous
+                accompagnons dans toutes vos tâches ménagères.
+              </p>
+            </div>
+
+            <div class="service-card service2">
+              <h3>Accompagnement personnalisé</h3>
+              <p>
+                Sorties, rendez-vous médicaux, activités de loisirs. Maintenez
+                votre vie sociale en toute sérénité.
+              </p>
+            </div>
+
+            <div class="service-card service3">
+              <h3>Soins et aide à la toilette</h3>
+              <p>
+                Aide au lever, au coucher, à la toilette. Un accompagnement
+                respectueux de votre intimité.
+              </p>
+            </div>
+
+            <div class="service-card service4">
+              <h3>Présence et compagnie</h3>
+              <p>
+                Moments d'échange, jeux, lectures. Une présence chaleureuse à
+                vos côtés.
+              </p>
+            </div>
+
+            <div class="service-card service5">
+              <h3>Assistance administrative</h3>
+              <p>
+                Courriers, démarches, papiers administratifs. Nous vous aidons
+                dans vos formalités.
+              </p>
+            </div>
+
+            <div class="service-card service6">
+              <h3>Garde de nuit</h3>
+              <p>
+                Présence nocturne sécurisante pour vous et votre famille,
+                assistance si besoin.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <h2>Une question ? Un besoin ?</h2>
+          <p>
+            Notre équipe est à votre écoute pour vous proposer un accompagnement
+            adapté à votre situation.
+          </p>
+          <a href="contact.html" class="btn-secondary">Prendre contact</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>ADML</h3>
+            <p>
+              Aide à domicile depuis 2009<br />
+              Agrément <strong>SAP513210401</strong>
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <p>
+              29 quai des Lamparos<br />Immeuble Eldorado Batiment A n°6<br />
+              34250 Palavas-les-Flots
+            </p>
+            <p>
+              <strong>Téléphone</strong> : 04.67.50.90.43 <br /><strong
+                >Portable</strong
+              >
+              : 06.62.62.08.89
+            </p>
+
+            <p><strong>Email</strong>: aideadomicile.gk@gmail.com</p>
+          </div>
+          <div class="footer-section">
+            <h3>Horaires</h3>
+            <p>
+              Lundi - Vendredi : 8h - 19h<br />Samedi : 9h - 17h<br />Interventions
+              7j/7
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; ADML 2025 - Tous droits réservés</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const headers = document.querySelectorAll(".hero, .page-header");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        headers.forEach((header) => {
+          // zoom subtil sur l'image de fond
+          const zoom = 100 + scrollY * 0.03; // 100% = taille normale
+          header.style.backgroundSize = `${zoom}% auto`;
+        });
+      });
+    </script>
+  </body>
+</html>
